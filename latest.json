@@ -1,6 +1,10 @@
 {
-  "version": "4.1.1",
-  "build": 10077,
-  "url": "https://app.apney.tech/apney_android_v4.1.1.apk",
-  "notes": "A fresh new Apney look, clearer text, import all your contacts, newest photos first in Recent, a dot when something is waiting for you, and more reliable sign-in codes."
+  "version": "4.2.0",
+  "build": 10082,
+  "url": "https://app.apney.tech/apney_android_v4.2.0.apk",
+  "arm32": {
+    "build": 9082,
+    "url": "https://app.apney.tech/apney_android_v4.2.0_32bit.apk"
+  },
+  "notes": "A livelier Apney: a bar and first page that move, families join when both say yes, events with guests and updates, add people to a Gupshup, and chats, feed and photos that work offline."
 }
