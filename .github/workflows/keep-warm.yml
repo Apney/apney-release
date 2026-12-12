@@ -6,9 +6,12 @@
 # overnight gap let it sleep until someone opened the app.
 #
 # GitHub throttles scheduled workflows (3–5 runs a day against the 144 asked
-# for here), so this is not what keeps the engine awake. It is what *wakes* it:
-# Render does wake for GitHub's runners (October runs took 18–21 s and
-# succeeded), and once awake, cron-job.org's pings keep it up. Plan 344.
+# for here), so this is not what keeps the engine awake; cron-job.org does,
+# once it is up. The hope is that this *wakes* it: October's runs woke the old
+# onrender.com service in 18–21 s, but whether Render wakes the current engine
+# for GitHub's runners is unproven. A scheduled run that succeeds in ~15–20 s
+# while the engine slept proves it; a fast failure means Render refuses these
+# too, as it does cron-job.org. Plan 344.
 name: keep the engine warm
 on:
   schedule:
