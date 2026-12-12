@@ -5,11 +5,14 @@
 # cron-job.org — an instant 503 — so the pings can only keep it awake, and an
 # overnight gap let it sleep until someone opened the app.
 #
-# This used to run on a GitHub schedule, but GitHub throttles scheduled
-# workflows: it fired 3–5 times a day against the 108 needed, mostly on a cold
-# engine. Kept as a manual ping only.
+# GitHub throttles scheduled workflows (3–5 runs a day against the 144 asked
+# for here), so this is not what keeps the engine awake. It is what *wakes* it:
+# Render does wake for GitHub's runners (October runs took 18–21 s and
+# succeeded), and once awake, cron-job.org's pings keep it up. Plan 344.
 name: keep the engine warm
 on:
+  schedule:
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 jobs:
   ping:
